@@ -13,6 +13,11 @@ select * from (
   union all select 'customer notes are private (no admin or anon access)',
          not has_table_privilege('anon','public.professional_customer_notes','select')
          and not exists (select 1 from pg_policies where tablename = 'professional_customer_notes' and policyname <> 'notes_owner')
+  union all select 'customer functions exist (migration 0017) and are not callable by anon',
+         exists (select 1 from pg_proc where proname = 'customer_booking_detail' and pronamespace = 'public'::regnamespace)
+         and not has_function_privilege('anon','public.customer_dashboard()','execute') and not has_function_privilege('anon','public.customer_bookings(text,int,int)','execute')
+  union all select 'draft quotations are hidden from customers (policy excludes drafts)',
+         exists (select 1 from pg_policies where tablename = 'quotations' and policyname = 'quote_read' and qual like '%draft%')
   union all select 'RLS enabled on every public table',
          not exists (select 1 from pg_tables t where t.schemaname = 'public' and not t.rowsecurity)
   union all select 'tables exist: policy_acceptances, professional_documents, verification_events',

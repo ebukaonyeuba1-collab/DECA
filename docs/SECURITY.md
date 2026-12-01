@@ -45,3 +45,5 @@ Status: Stage 1 foundation after review. Controls below are implemented in migra
 - **Admin listing:** `admin_list_professionals` and `admin_verification_counts` refuse non-administrators (tested for customers, professionals and anonymous). Admin reads of private contact details and documents are not yet access-logged (Stage 8).
 
 - **Workspace:** dashboard and customer functions never expose other professionals' data or customers' contact details (tested). Customer notes are private to their author. Sensitive profile changes after approval unlist the profile until an administrator decides again (tested).
+
+- **Customer workspace:** customers can no longer read a professional's draft quotations (policy fix, tested). Customer functions only return the caller's own bookings and refuse other customers, professionals and anonymous visitors (tested). Request volume is limited per professional and per day.

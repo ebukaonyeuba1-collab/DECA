@@ -73,3 +73,10 @@ Commission and customer fee values; which documents are mandatory for which trad
 - Professionals may move jobs forward but cannot complete, refund or dispute them; the database enforces this, the UI mirrors it.
 - Quotation builder, replying to enquiries and messaging stay in Stage 6 so they are built together with the customer side.
 - Analytics shows only what is measurable today; unmeasured metrics are omitted, not estimated.
+
+## Stage 5 decisions
+- No new tables. Customer reads go through functions so customers never get broader table access.
+- Fixed the draft-quotation leak by policy, not by hiding it in the UI.
+- Removed the fixed bottom bar everywhere on the public and customer sides; navigation is a header menu on phones and tabs in the account area. The professional workspace still has its bottom bar from the original spec and can be changed the same way if you prefer.
+- "Contact Professional" and "Request Service" both lead to the request form until messaging exists, so no button is a dead end.
+- Request limits are deliberately simple (three open per professional, ten per day) and easy to change.

@@ -114,3 +114,6 @@ See docs/ADMIN_VERIFICATION.md. Pages: `src/app/(admin)/admin/verification` (vie
 
 ## Stage 4: professional workspace
 See docs/WORKSPACE.md. Routes `src/app/(professional)/workspace/*`; navigation `src/components/workspace/nav.tsx`; reads in `src/server/workspace/queries.ts`; writes in `src/server/workspace/actions.ts` (all through the user's own session, so RLS applies); pure logic in `src/lib/workspace.ts` (unit tested). Onboarding step components are reused in `manage` mode. Migration 0016.
+
+## Stage 5: customer workspace
+See docs/CUSTOMER.md. Routes `src/app/(customer)/account/*`; logic and form schemas `src/lib/customer.ts` (unit tested); reads `src/server/customer/queries.ts`; writes `src/server/customer/actions.ts` (all through the user's own session, using the existing workflow functions). Migration 0017. The mobile bottom bar was removed from the public site.

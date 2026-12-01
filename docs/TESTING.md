@@ -106,3 +106,18 @@ Not verified: the pages against a real Supabase project, signed-URL opening with
 | Workspace routes without a session | Redirect to sign-in with the right `next` |
 
 Not verified: any page against a real Supabase project, forms in a browser, mobile layout and accessibility.
+
+## Customer workspace (executed)
+| Check | Result |
+|---|---|
+| 17 migrations apply from empty; seed twice; update file run twice | Pass |
+| Database suites: smoke 75, hardening 85, discovery 30, onboarding 26, admin 49, workspace 39, customer 38 | 342 of 342 |
+| Customer suite covers | requests (title required, professionals refused, three-open limit); drafts hidden until sent; detail view with itemised quote, total and timeline; dashboard counts through each stage; approve (other customers refused); progress notes; completion only by the customer; review only after completion, once, by the booking customer; problem report and hidden-until-resolved notes; list groups and totals; isolation from other customers, professionals and anonymous visitors; unlisted professional still named with no public link; cancelling; saved professionals privacy |
+| `tsc --noEmit` | Clean |
+| Vitest | 75 tests, 12 files, passing (adds customer actions, progress, event wording, forms, preferred date) |
+| `next build` | Succeeds |
+| Canary build: secret values and names in browser files | 0 and 0 |
+| Bottom navigation code in the app | 0 files; home page has no bottom bar |
+| Protected routes without a session | Redirect to sign-in and keep the query string |
+
+Not verified: any page against a real Supabase, forms in a browser, mobile layout on devices.
