@@ -8,7 +8,8 @@ import { isSupabaseConfigured } from "@/lib/env";
 import { parseDiscoveryParams, toQueryString } from "@/lib/discovery-params";
 import { getSessionUser } from "@/server/auth/session";
 import { getSelectedLocation } from "@/server/discovery/location";
-import { categoryCounts, getSavedIds, listCategories, listLocations, searchProfessionals } from "@/server/discovery/queries";
+import { categoryCounts, getLocationLabel, getSavedIds, listCategories, listLocations, searchProfessionals } from "@/server/discovery/queries";
+import { CollapsibleFilters } from "@/components/marketplace/collapsible-filters";
 
 export const metadata: Metadata = { title: "Explore professionals" };
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -23,10 +24,11 @@ export default async function Explore({ searchParams }: Props) {
     const [user, categories, states, counts, { rows, total }] = await Promise.all([getSessionUser(), listCategories(), listLocations(null), categoryCounts(), searchProfessionals(params)]);
     const saved = user?.role === "customer" ? await getSavedIds() : new Set<string>();
     const category = categories.find((c) => c.slug === params.category);
-    const effective = params.loc ? (location && location.id === params.loc ? location : { id: params.loc, label: "Selected area" }) : null;
+    const effective = params.loc ? (location && location.id === params.loc ? location : { id: params.loc, label: (await getLocationLabel(params.loc)) ?? "Selected area" }) : null;
+    const activeFilters = [params.q, params.category, params.sub, params.loc, params.rating, params.verified, params.years, params.maxPrice, params.avail].filter(Boolean).length;
     return (
       <div className="mx-auto grid max-w-6xl gap-8 px-4 pt-6 lg:grid-cols-[18rem_1fr]">
-        <aside><details className="rounded-card bg-surface p-5 shadow-soft lg:open:block" open><summary className="cursor-pointer text-lg font-extrabold lg:cursor-default">Filters</summary><div className="mt-4"><Filters params={params} categories={categories} states={states} location={effective} action="/explore" /></div></details></aside>
+        <aside><CollapsibleFilters activeCount={activeFilters}><Filters params={params} categories={categories} states={states} location={effective} action="/explore" /></CollapsibleFilters></aside>
         <section aria-live="polite">
           <h1 className="text-3xl font-extrabold">{category ? category.name : "Explore professionals"}</h1>
           <p className="mt-1 text-sm text-ink-muted">{total === 0 ? "No matches" : `${total} professional${total === 1 ? "" : "s"}`}{params.q ? ` for “${params.q}”` : ""}</p>

@@ -67,8 +67,8 @@ export default async function ProfessionalPage({ params }: Props) {
         </div>
         <div className="flex flex-col gap-3 md:w-56">
           {customerOrGuest && (user
-            ? <><span aria-disabled="true" className={`${primary} cursor-not-allowed bg-white/30 text-white`}>Contact Professional</span><span aria-disabled="true" className={`${primary} cursor-not-allowed bg-white/15 text-white`}>Request Service</span><p className="text-xs text-mint">Messaging and service requests are coming soon.</p></>
-            : <><Link href={`/login?next=${next}`} className={`${primary} bg-white text-forest`}>Contact Professional</Link><Link href={`/login?next=${next}`} className={`${primary} bg-mint/25 text-white ring-2 ring-inset ring-white/60`}>Request Service</Link></>)}
+            ? <><Link href={`/account/request?pro=${p.slug}`} className={`${primary} bg-white text-forest`}>Request Service</Link><Link href={`/account/request?pro=${p.slug}`} className={`${primary} bg-mint/25 text-white ring-2 ring-inset ring-white/60`}>Contact Professional</Link><p className="text-xs text-mint">Describe the job and the professional replies with a quotation.</p></>
+            : <><Link href={`/login?next=${encodeURIComponent(`/account/request?pro=${p.slug}`)}`} className={`${primary} bg-white text-forest`}>Request Service</Link><Link href={`/login?next=${encodeURIComponent(`/account/request?pro=${p.slug}`)}`} className={`${primary} bg-mint/25 text-white ring-2 ring-inset ring-white/60`}>Contact Professional</Link></>)}
           <div className="self-start"><SaveButton professionalId={p.id} slug={p.slug} saved={saved} user={user} /></div>
         </div>
       </header>
