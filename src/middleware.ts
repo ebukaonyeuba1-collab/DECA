@@ -24,7 +24,7 @@ export async function middleware(request: NextRequest) {
 
   if (!user) {
     const login = new URL("/login", request.url);
-    login.searchParams.set("next", request.nextUrl.pathname);
+    login.searchParams.set("next", request.nextUrl.pathname + request.nextUrl.search);   // keep the query (e.g. ?pro=slug); login validates it with safeNext
     return NextResponse.redirect(login);
   }
   const { data: profile } = await supabase.from("profiles").select("role,status").eq("id", user.id).maybeSingle();

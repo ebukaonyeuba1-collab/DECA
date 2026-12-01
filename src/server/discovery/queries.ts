@@ -81,3 +81,12 @@ export async function getSavedIds(): Promise<Set<string>> {
   const { data } = await supabase.from("saved_professionals").select("professional_id");
   return new Set((data ?? []).map((r: { professional_id: string }) => r.professional_id));
 }
+
+/** "City, State" (or just the name) for a location id, for showing the current selection. */
+export async function getLocationLabel(id: string): Promise<string | null> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("locations").select("name,parent_id").eq("id", id).maybeSingle();
+  if (!data) return null;
+  const parent = data.parent_id ? (await supabase.from("locations").select("name").eq("id", data.parent_id).maybeSingle()).data : null;
+  return parent ? `${data.name}, ${parent.name}` : data.name;
+}
